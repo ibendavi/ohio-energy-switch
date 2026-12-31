@@ -6,8 +6,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,"Se
 input,button{font:inherit;color:var(--ink);cursor:pointer}
 input[type=email],input[type=number]{cursor:text}
 :root{--sun:#ffc83d;--sky:#3a86ff;--leaf:#1f9d63;--berry:#d6336c;--grape:#7b5cd6;--tang:#f06a1d;
- --card:#fff;--tint-sun:#fff6d8;--tint-sky:#e8f2ff;--tint-leaf:#e4f7ec;--tint-berry:#fdeaf2;--tint-grape:#f0ebff;--tint-tang:#ffeee2;--cloud:#e3ecfb;--land:#cdeccf;--ctl:#f4f4f8;--c-up:#2a78d6;--c-down:#e34948}
-@media (prefers-color-scheme:dark){:root{--card:#20202b;--tint-sun:#36301a;--tint-sky:#1b2a44;--tint-leaf:#183426;--tint-berry:#3a1f2c;--tint-grape:#2a2345;--tint-tang:#3a2718;--cloud:#343b52;--land:#23402b;--ctl:#262633;--leaf:#3ec583;--berry:#ef6a9a;--grape:#a78bfa;--tang:#ff9452;--c-up:#3987e5;--c-down:#e66767}}
+ --card:#fff;--tint-sun:#fff6d8;--tint-sky:#e8f2ff;--tint-leaf:#e4f7ec;--tint-berry:#fdeaf2;--tint-grape:#f0ebff;--tint-tang:#ffeee2;--cloud:#e3ecfb;--land:#cdeccf;--ctl:#f4f4f8;--line:#23233a;--c-up:#2a78d6;--c-down:#e34948}
+@media (prefers-color-scheme:dark){:root{--card:#20202b;--tint-sun:#36301a;--tint-sky:#1b2a44;--tint-leaf:#183426;--tint-berry:#3a1f2c;--tint-grape:#2a2345;--tint-tang:#3a2718;--cloud:#343b52;--land:#23402b;--ctl:#262633;--line:#8d93b0;--leaf:#3ec583;--berry:#ef6a9a;--grape:#a78bfa;--tang:#ff9452;--c-up:#3987e5;--c-down:#e66767}}
 
 /* top bar */
 .sitebar{border-bottom:3px solid var(--sun);background:var(--bg)}
@@ -85,14 +85,6 @@ svg.art text.tag{fill:#fff;font-weight:650;font-size:12px}
 .bars .br.hit{font-weight:750}.bars .br.hit i{background:var(--leaf)}.bars .br.dream i{background:transparent;border:2px dashed var(--grape)}
 .bars .br b{text-align:right;font-variant-numeric:tabular-nums}
 
-/* quiz */
-.quiz .q{margin:14px 0 18px}.quiz .q>p:first-child{font-weight:700}
-.opt{display:block;width:100%;text-align:left;margin:6px 0;border:2px solid var(--rule)!important;border-radius:12px;background:var(--card);padding:9px 14px;font-size:15px}
-.opt:hover:not(:disabled){border-color:var(--sky)!important}.opt:disabled{cursor:default;color:var(--ink)}
-.opt.right{border-color:var(--leaf)!important;background:var(--tint-leaf)}.opt.wrong{border-color:var(--berry)!important;background:var(--tint-berry)}
-.opt.right::after{content:" ✓ correct"; font-weight:700}.opt.wrong::after{content:" ✗ not quite";font-weight:700}
-.why{font-size:14.5px!important}
-.score{font-weight:800;font-size:17px!important}
 
 /* games and dials */
 .btn{border:2px solid var(--ink)!important;background:var(--ink);color:var(--bg)!important;border-radius:999px;padding:9px 20px;font-weight:700}
@@ -189,7 +181,7 @@ body{font-size:17px}
 .node{font-size:18px;max-width:480px}.fork .node{font-size:17px}.down{font-size:24px}.yn{font-size:15px}
 .pill{font-size:14px}.ico{font-size:34px}a.door b{font-size:22px}a.door span{font-size:17px}.jump a{font-size:16px}
 .bubble{font-size:18px}.labels{font-size:15px}.labels b{font-size:16px}
-.bars .br{font-size:17px}.opt{font-size:17.5px}.score{font-size:20px!important}.slider{font-size:17px}.btn{font-size:17px}
+.bars .br{font-size:17px}.slider{font-size:17px}.btn{font-size:17px}
 .bidder{font-size:15px}.bidder b{font-size:19px}.formula{font-size:17px}.data{font-size:16px}
 figcaption{font-size:15px}figure svg text,.plot text{font-size:14px}
 svg.scene text,svg.art text{font-size:15px}svg.art text.stop{font-size:16px}svg.art.big text{font-size:16px}
@@ -216,9 +208,9 @@ main h1{font-size:28px;margin:34px 0 10px;font-weight:750}
 
 /* ---- movement has one meaning on every page: you can tap it. Frames that are only read stay still ---- */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
- a.door,a.evlink,.jump a,.btn,.opt,.often label{transition:transform .15s}
+ a.door,a.evlink,.jump a,.btn,.often label{transition:transform .15s}
  a.door:hover,a.evlink:hover{transform:translateY(-4px) rotate(-.4deg)}
- .jump a:hover,.btn:hover:not(:disabled),.opt:hover:not(:disabled),.often label:hover{transform:translateY(-2px)}
+ .jump a:hover,.btn:hover:not(:disabled),.often label:hover{transform:translateY(-2px)}
 }
 
 /* ---- the top bar stays put ---- */
@@ -271,19 +263,19 @@ details.lesson>.in{background:var(--bg);border-top:2px solid var(--rule);border-
 details.lesson.sun>.in{border-top-color:var(--sun)}details.lesson.sky>.in{border-top-color:var(--sky)}details.lesson.leaf>.in{border-top-color:var(--leaf)}details.lesson.berry>.in{border-top-color:var(--berry)}details.lesson.grape>.in{border-top-color:var(--grape)}details.lesson.tang>.in{border-top-color:var(--tang)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){details.lesson{transition:transform .15s}details.lesson:not([open]):hover{transform:translateY(-2px)}}
 @media (max-width:760px){details.lesson>summary{padding:12px;gap:10px}details.lesson>summary b{font-size:18px}details.lesson>.in{padding:6px 12px 12px}a.pick b{font-size:21px}.answer #advice b{font-size:20px}}
+
+/* ---- the little green car stands for electric cars everywhere ---- */
+a.evlink .carpic{flex:none;margin:0}a.evlink .carpic svg.art{width:96px}
+a.door span.ico svg.art{width:50px;margin:0}
+#filters{margin:10px 0}#filters>summary{font-weight:700}
+.status details.lesson .tiles{margin:10px 0}
 </style></head><body><header class="sitebar"><nav><a class="brand" href="index.html">Ohio Energy Switch Lab</a><a href="index.html"><i>🏡</i><span>Home</span></a><a href="switch.html"><i>🔀</i><span><span class="more">How to </span>Switch</span></a><a href="electricity.html"><i>⚡</i><span>Electricity</span></a><a href="gas.html"><i>🔥</i><span>Gas</span></a><a href="cars.html" aria-current=page><i>🚗</i><span><span class="more">Electric </span>Cars</span></a><a href="alerts.html"><i>💌</i><span>Alerts</span></a></nav></header><div class="page">
 <h1 class="centre">Electric cars: when you plug in matters</h1>
 <p class="lead centre">A car is like adding a third of a house to your electricity bill. AEP Ohio has a rate that makes some hours cheap and others expensive.</p>
 <div style="display:flex;justify-content:center"><svg class="art" viewBox="0 0 168 106" role="img" aria-label="A little electric car" style="width:230px"><g class="bob"><path d="M14 70q2-18 22-22l16-22q5-6 14-6h38q10 0 16 8l14 20q18 4 20 20v12q0 6-7 6H21q-7 0-7-6z" fill="#2bb673" stroke="#23233a" stroke-width="3" stroke-linejoin="round"/><path d="M60 46l12-16h14v16zM94 46V30h10q5 0 8 4l9 12z" fill="#d7f3ff" stroke="#23233a" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 57l-7 13h8l-3 11 13-16h-8l5-8z" fill="#ffd23f" stroke="#23233a" stroke-width="1.5" stroke-linejoin="round"/><circle cx="139" cy="66" r="5" fill="#ffd23f" stroke="#23233a" stroke-width="2"/></g><circle cx="46" cy="88" r="14" fill="#23233a"/><circle cx="46" cy="88" r="6" fill="#cfd3e0"/><circle cx="122" cy="88" r="14" fill="#23233a"/><circle cx="122" cy="88" r="6" fill="#cfd3e0"/></svg></div>
 
-<div class="grid3">
- <div class="frame sun centre"><div class="big">0.30</div><p><dfn data-t="kwh">kWh</dfn> per mile, measured at the wall. More in a cold winter.</p></div>
- <div class="frame leaf centre"><div class="big">3,000</div><p>kWh a year for 10,000 miles of driving.</p></div>
- <div class="frame sky centre"><div class="big">9,773</div><p>kWh a year: a typical Midwest home, without the car.</p></div>
-</div>
-
 <h2>The 24-hour clock</h2>
-<div class="say watt"><svg class="art mascot" viewBox="0 0 120 134" role="img" aria-label="Watt, the electricity guide" style="width:72px"><g class="bob"><path d="M66 4 48 30h11l-5 18 22-28H65z" fill="#ffb000" stroke="#23233a" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 86q-16 2-16-12M98 86q16 2 16-12" fill="none" stroke="#23233a" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="82" r="40" fill="#ffd23f" stroke="#23233a" stroke-width="3"/><path d="M36 66q8-16 24-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M46 121v10M74 121v10" stroke="#23233a" stroke-width="5" stroke-linecap="round"/><g class="blink"><ellipse cx="46" cy="76" rx="5.5" ry="7" fill="#fff"/><circle cx="47" cy="77" r="3.2" fill="#23233a"/><circle cx="48" cy="75" r="1.1" fill="#fff"/></g><g class="blink"><ellipse cx="74" cy="76" rx="5.5" ry="7" fill="#fff"/><circle cx="75" cy="77" r="3.2" fill="#23233a"/><circle cx="76" cy="75" r="1.1" fill="#fff"/></g><circle cx="37" cy="87" r="4" fill="#ff7a9c" opacity=".55"/><circle cx="83" cy="87" r="4" fill="#ff7a9c" opacity=".55"/><path d="M50 90q10 11 20 0" fill="none" stroke="#23233a" stroke-width="3" stroke-linecap="round"/></g></svg><div class="bubble">Plug in whenever you like, but set the car to <b>start at 11 p.m.</b> Then it sips cheap power while you sleep.</div></div>
+<div class="say watt"><svg class="art mascot" viewBox="0 0 120 134" role="img" aria-label="Watt, the electricity guide" style="width:72px"><g class="bob"><path d="M66 4 48 30h11l-5 18 22-28H65z" fill="#ffb000" stroke="#23233a" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 86q-16 2-16-12M98 86q16 2 16-12" fill="none" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="82" r="40" fill="#ffd23f" stroke="#23233a" stroke-width="3"/><path d="M36 66q8-16 24-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M46 121v10M74 121v10" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/><g class="blink"><ellipse cx="46" cy="76" rx="5.5" ry="7" fill="#fff"/><circle cx="47" cy="77" r="3.2" fill="#23233a"/><circle cx="48" cy="75" r="1.1" fill="#fff"/></g><g class="blink"><ellipse cx="74" cy="76" rx="5.5" ry="7" fill="#fff"/><circle cx="75" cy="77" r="3.2" fill="#23233a"/><circle cx="76" cy="75" r="1.1" fill="#fff"/></g><circle cx="37" cy="87" r="4" fill="#ff7a9c" opacity=".55"/><circle cx="83" cy="87" r="4" fill="#ff7a9c" opacity=".55"/><path d="M50 90q10 11 20 0" fill="none" stroke="#23233a" stroke-width="3" stroke-linecap="round"/></g></svg><div class="bubble">Plug in whenever you like, but set the car to <b>start at 11 p.m.</b> Then it sips cheap power while you sleep.</div></div>
 <div class="frame" id="dial">
  <p class="centre"><button type="button" class="btn ghost" data-season="winter">❄️ November to April</button> <button type="button" class="btn ghost" data-season="summer">☀️ May to October</button></p>
  <svg class="plot" id="dial_svg" viewBox="-180 -160 360 320" style="width:100%;max-width:430px;display:block;margin:0 auto" role="img" aria-label="A 24-hour clock of on-peak and off-peak hours"></svg>
@@ -291,56 +283,31 @@ details.lesson.sun>.in{border-top-color:var(--sun)}details.lesson.sky>.in{border
  <p class="fine centre">November to April on-peak: 6&ndash;10 a.m. and 4&ndash;10 p.m. May to October: 1&ndash;11 p.m. AEP&rsquo;s page does not say whether weekends are off-peak, so ask before you count on it.</p>
 </div>
 
-<h2>The fine print, in plain words</h2>
-<div class="grid2">
- <div class="frame"><span class="ico">🔌</span><p>Only the <b>delivery</b> charge changes: 1.65&cent; per kWh off-peak and 4.94&cent; <dfn data-t="onpeak">on-peak</dfn>, instead of 3.48&cent; all day (whole-home version).</p></div>
- <div class="frame"><span class="ico">🤝</span><p>Your <b>supplier and its price stay</b> as they are, so you can shop and use this rate too.</p></div>
- <div class="frame"><span class="ico">🏠</span><p>The <b>whole house</b> pays the on-peak price as well, not just the car. That is the catch.</p></div>
- <div class="frame"><span class="ico">📟</span><p>You need a <dfn data-t="smartmeter">smart meter</dfn>. Sign up on <a href="https://aepohio.com/clean-energy/electric-cars/plug-in-electric-vehicle-rate">AEP Ohio&rsquo;s page</a>.</p></div>
-</div>
-
 <h2>Would it pay for you? Move the sliders.</h2>
 <div class="frame leaf" id="ev_box">
  <label class="slider">House use: <b id="ev_house_v"></b><input type="range" id="ev_house" min="3000" max="30000" step="250" value="9750"></label>
  <label class="slider">Miles driven, all cars: <b id="ev_miles_v"></b><input type="range" id="ev_miles" min="0" max="40000" step="1000" value="10000"></label>
+ <details><summary>More settings</summary>
  <label class="slider">Share of house use in on-peak hours (leave at 53% if unsure): <b id="ev_share_v"></b><input type="range" id="ev_share" min="25" max="80" value="53"></label>
- <label class="slider">Share of car charging in on-peak hours: <b id="ev_car_v"></b><input type="range" id="ev_car" min="0" max="100" step="5" value="0"></label>
+ <label class="slider">Share of car charging in on-peak hours: <b id="ev_car_v"></b><input type="range" id="ev_car" min="0" max="100" step="5" value="0"></label></details>
  <p class="result centre" id="ev_out" aria-live="polite"></p>
  <p class="centre fine" id="ev_why"></p>
+ <p class="centre"><a href="https://aepohio.com/clean-energy/electric-cars/plug-in-electric-vehicle-rate"><b>Sign up on AEP Ohio&rsquo;s page &rarr;</b></a></p>
+</div>
+<details class="lesson sky" id="fine"><summary><span class="ico">🔍</span><span><b>The fine print, in plain words</b><small>What changes on your bill, and what does not</small></span></summary><div class="in">
+<div class="grid2">
+ <div class="frame"><span class="ico">🔌</span><p>Only the <b>delivery</b> charge changes: 1.65&cent; per kWh off-peak and 4.94&cent; <dfn data-t="onpeak">on-peak</dfn>, instead of 3.48&cent; all day (whole-home version). A car uses about 0.30 <dfn data-t="kwh">kWh</dfn> a mile, more in a cold winter.</p></div>
+ <div class="frame"><span class="ico">🤝</span><p>Your <b>supplier and its price stay</b> as they are, so you can shop and use this rate too.</p></div>
+ <div class="frame"><span class="ico">🏠</span><p>The <b>whole house</b> pays the on-peak price as well, not just the car. That is the catch.</p></div>
+ <div class="frame"><span class="ico">📟</span><p>You need a <dfn data-t="smartmeter">smart meter</dfn>, which reports your use by the hour.</p></div>
 </div>
 <p class="fine">Tariff sheets of April 2026, with about 16% of percentage <dfn data-t="riders">riders</dfn> (December 2026). The starting 53% comes from NREL&rsquo;s model of Ohio detached homes, with electric heating taken out.</p>
+</div></details>
 
-<h2>Quick quiz</h2>
-<div class="quiz frame">
- <div class="q"><p>The vehicle rate changes the price of&hellip;</p>
-  <button type="button" class="opt">the energy supply</button><button type="button" class="opt" data-ok>delivery over AEP&rsquo;s wires</button><button type="button" class="opt">your car insurance</button>
-  <p class="why" hidden>Delivery only. Your supplier contract is untouched.</p></div>
- <div class="q"><p>Which charging time is cheap all year?</p>
-  <button type="button" class="opt">6 p.m. to 9 p.m.</button><button type="button" class="opt">2 p.m. to 5 p.m.</button><button type="button" class="opt" data-ok>11 p.m. to 6 a.m.</button>
-  <p class="why" hidden>Check the clock above in both seasons.</p></div>
- <p class="score" aria-live="polite"></p>
 </div>
-</div>
-<footer class="foot" data-built="2026-12-31"><p><b>Not financial advice.</b> An educational project. It shows what a fixed, published rule picks for an example home. It is not advice to you: not legal, financial or energy advice. Prices come from public charts and may be wrong or out of date; a supplier may refuse you or apply conditions the chart does not show. Read the contract on the supplier’s own page before signing. Past results do not guarantee future ones.</p><details class="smallprint"><summary>Who it is for · No money changes hands · Privacy</summary><p><b>Who it is for.</b> Offers, prices and recommendations are for households with AEP Ohio electricity (Columbus Southern rate zone; a few plans differ in its Ohio Power zone) or Columbia Gas of Ohio. Elsewhere in Ohio, see your own utility’s offers on <a href="https://www.energychoice.ohio.gov/">energychoice.ohio.gov</a>. The explanations apply to anyone.</p><p><b>No money changes hands.</b> No supplier or utility pays for, sponsors or reviews this site, and it earns no referral fees. It is not affiliated with or endorsed by the PUCO, AEP Ohio, Columbia Gas, PJM or any supplier, and it does not enroll anyone.</p><p><b>Privacy.</b> This site sets no cookies and has no trackers. If you join the email list, your address is used only for these alerts, is not shared or sold, and you can unsubscribe from any email. A message you send us is kept, with your email if you give it, to fix errors and reply.</p></details><p>Page built Dec 31, 2026.</p></footer><script>const WORDS={"model": ["Model household", "An imaginary, average Midwest home (9,773 kWh of electricity and 747 Ccf of gas a year) that has followed our rule for years. It is nobody's real home."], "foresight": ["Perfect foresight", "The bill you would get if you knew every future offer in advance and always picked the best chain of plans, under the same switching limits. Nobody can do this. It shows the most that any rule could have saved."], "default": ["Utility default", "What you pay if you never choose a supplier. AEP calls it the price to compare. Columbia Gas calls it the Standard Choice Offer."], "year": ["Cheapest 1-year plan each time", "A common habit: whenever the contract ends, sign the lowest-priced 12-month plan and forget about it until it ends."], "rule": ["The rule", "The few steps in the flow chart on the home page."], "replay": ["Replay", "Running the past again month by month, letting the rule see only what was known on that day."], "supply": ["Supply", "The energy itself: the part of the bill you can shop for. Delivery over wires and pipes stays with the utility."], "discount": ["Discount", "How much cheaper a plan is, per unit, than the cheapest 1-year plan that day, fees included."], "meter": ["Meter read", "The day each month the utility reads your meter. A new supplier's price starts at a meter read, so your request must arrive well before it."], "exit": ["Exit fee", "What the supplier charges if you leave before the contract ends."], "fixed": ["Fixed price", "The same price per unit for the whole contract."], "variable": ["Variable price", "A price the supplier may change, often every month."], "credit": ["Cash credit", "A one-time sign-up bonus."], "kwh": ["kWh (kilowatt-hour)", "The unit on your electric bill. A 1,000-watt microwave running for one hour uses one."], "mwh": ["MWh (megawatt-hour)", "1,000 kWh. Wholesale power is priced per MWh, so $100 per MWh is 10 cents per kWh."], "capacity": ["Capacity", "Being able to produce power when it is needed. Power plants are paid for this separately from the energy they make."], "mwday": ["MW-day", "One megawatt of capacity kept available for one day."], "tranche": ["Tranche", "One slice of the total job of supplying the customers who are on the default."], "clock": ["Descending-clock auction", "An auction that starts at a high price and lowers it step by step until sellers offer just the amount needed."], "ccf": ["Ccf", "100 cubic feet of natural gas: the unit on your gas bill."], "mcf": ["Mcf", "1,000 cubic feet of natural gas, the same as 10 Ccf."], "btu": ["Million Btu", "A measure of heat. It is roughly what 1,000 cubic feet of natural gas gives off."], "hub": ["Henry Hub", "A place in Louisiana where many pipelines meet. Its price is the benchmark for U.S. natural gas."], "basis": ["Basis", "The difference between the price at a local point and the price at Henry Hub."], "nymex": ["NYMEX", "The New York Mercantile Exchange, where natural gas futures are traded."], "spot": ["Spot price", "The price for delivery now."], "futures": ["Futures", "A standard exchange contract that fixes today the price for delivery in a later month."], "premium": ["Risk premium", "The extra that buyers are willing to pay to be sure of the price."], "convenience": ["Convenience yield", "The benefit of having the gas in your hands now and not only a promise of it later. It is large when supplies are short."], "eventstudy": ["Event study", "Comparing what happened just after a piece of news with what happens in ordinary periods."], "pvalue": ["p-value", "The chance of seeing a result at least this strong if there were really no effect. Smaller is more convincing; 0.02 is about 1 in 50."], "onpeak": ["On-peak", "The hours when the wires are busiest. Delivery costs more then."], "smartmeter": ["Smart meter", "A meter that records how much you use at each time of day and reports it by itself."], "riders": ["Riders", "Extra charges and credits added on top of the basic rate."], "supplyauction": ["AEP's supply auctions", "Public auctions where AEP buys the power for customers on the default. Their prices feed into the default rate."]};</script><script>/* quizzes, the toy auction, the toy forward curve, the EV clock and calculator; each runs only where its box exists */
+<footer class="foot" data-built="2026-12-31"><p><b>Not financial advice.</b> An educational project. It shows what a fixed, published rule picks for an example home. It is not advice to you: not legal, financial or energy advice. Prices come from public charts and may be wrong or out of date; a supplier may refuse you or apply conditions the chart does not show. Read the contract on the supplier’s own page before signing. Past results do not guarantee future ones.</p><details class="smallprint"><summary>Who it is for · No money changes hands · Privacy</summary><p><b>Who it is for.</b> Offers, prices and recommendations are for households with AEP Ohio electricity (Columbus Southern rate zone; a few plans differ in its Ohio Power zone) or Columbia Gas of Ohio. Elsewhere in Ohio, see your own utility’s offers on <a href="https://www.energychoice.ohio.gov/">energychoice.ohio.gov</a>. The explanations apply to anyone.</p><p><b>No money changes hands.</b> No supplier or utility pays for, sponsors or reviews this site, and it earns no referral fees. It is not affiliated with or endorsed by the PUCO, AEP Ohio, Columbia Gas, PJM or any supplier, and it does not enroll anyone.</p><p><b>Privacy.</b> This site sets no cookies and has no trackers. If you join the email list, your address is used only for these alerts, is not shared or sold, and you can unsubscribe from any email. A message you send us is kept, with your email if you give it, to fix errors and reply.</p></details><p>Page built Dec 31, 2026.</p></footer><script>const WORDS={"model": ["Model household", "An imaginary, average Midwest home (9,773 kWh of electricity and 747 Ccf of gas a year) that has followed our rule for years. It is nobody's real home."], "foresight": ["Perfect foresight", "The bill you would get if you knew every future offer in advance and always picked the best chain of plans, under the same switching limits. Nobody can do this. It shows the most that any rule could have saved."], "default": ["Utility default", "What you pay if you never choose a supplier. AEP calls it the price to compare. Columbia Gas calls it the Standard Choice Offer."], "year": ["Cheapest 1-year plan each time", "A common habit: whenever the contract ends, sign the lowest-priced 12-month plan and forget about it until it ends."], "rule": ["The rule", "The few steps in the flow chart on the home page."], "replay": ["Replay", "Running the past again month by month, letting the rule see only what was known on that day."], "supply": ["Supply", "The energy itself: the part of the bill you can shop for. Delivery over wires and pipes stays with the utility."], "discount": ["Discount", "How much cheaper a plan is, per unit, than the cheapest 1-year plan that day, fees included."], "meter": ["Meter read", "The day each month the utility reads your meter. A new supplier's price starts at a meter read, so your request must arrive well before it."], "exit": ["Exit fee", "What the supplier charges if you leave before the contract ends."], "fixed": ["Fixed price", "The same price per unit for the whole contract."], "variable": ["Variable price", "A price the supplier may change, often every month."], "credit": ["Cash credit", "A one-time sign-up bonus."], "kwh": ["kWh (kilowatt-hour)", "The unit on your electric bill. A 1,000-watt microwave running for one hour uses one."], "mwh": ["MWh (megawatt-hour)", "1,000 kWh. Wholesale power is priced per MWh, so $100 per MWh is 10 cents per kWh."], "capacity": ["Capacity", "Being able to produce power when it is needed. Power plants are paid for this separately from the energy they make."], "mwday": ["MW-day", "One megawatt of capacity kept available for one day."], "tranche": ["Tranche", "One slice of the total job of supplying the customers who are on the default."], "clock": ["Descending-clock auction", "An auction that starts at a high price and lowers it step by step until sellers offer just the amount needed."], "ccf": ["Ccf", "100 cubic feet of natural gas: the unit on your gas bill."], "mcf": ["Mcf", "1,000 cubic feet of natural gas, the same as 10 Ccf."], "btu": ["Million Btu", "A measure of heat. It is roughly what 1,000 cubic feet of natural gas gives off."], "hub": ["Henry Hub", "A place in Louisiana where many pipelines meet. Its price is the benchmark for U.S. natural gas."], "basis": ["Basis", "The difference between the price at a local point and the price at Henry Hub."], "nymex": ["NYMEX", "The New York Mercantile Exchange, where natural gas futures are traded."], "spot": ["Spot price", "The price for delivery now."], "futures": ["Futures", "A standard exchange contract that fixes today the price for delivery in a later month."], "premium": ["Risk premium", "The extra that buyers are willing to pay to be sure of the price."], "convenience": ["Convenience yield", "The benefit of having the gas in your hands now and not only a promise of it later. It is large when supplies are short."], "eventstudy": ["Event study", "Comparing what happened just after a piece of news with what happens in ordinary periods."], "pvalue": ["p-value", "The chance of seeing a result at least this strong if there were really no effect. Smaller is more convincing; 0.02 is about 1 in 50."], "onpeak": ["On-peak", "The hours when the wires are busiest. Delivery costs more then."], "smartmeter": ["Smart meter", "A meter that records how much you use at each time of day and reports it by itself."], "riders": ["Riders", "Extra charges and credits added on top of the basic rate."], "supplyauction": ["AEP's supply auctions", "Public auctions where AEP buys the power for customers on the default. Their prices feed into the default rate."]};</script><script>/* the toy auction, the toy forward curve, the EV clock and calculator; each runs only where its box exists */
 (function () {
   const get = i => document.getElementById(i), fmt = x => Math.round(x).toLocaleString('en-US');
-
-  document.querySelectorAll('.quiz').forEach(quiz => {
-    let done = 0, right = 0;
-    const score = quiz.querySelector('.score'), all = quiz.querySelectorAll('.q').length;
-    quiz.querySelectorAll('.q').forEach(q => {
-      const opts = q.querySelectorAll('.opt');
-      opts.forEach(o => o.onclick = () => {
-        const ok = o.hasAttribute('data-ok');
-        o.classList.add(ok ? 'right' : 'wrong');
-        if (!ok) q.querySelector('[data-ok]').classList.add('right');
-        opts.forEach(x => x.disabled = true);
-        q.querySelector('.why').hidden = false;
-        done++; if (ok) right++;
-        score.textContent = `${right} of ${done} right` + (done < all ? ' so far' : right === all ? '. Full marks!' : 2 * right >= all ? '. Nicely done.' : '. The notes under each question show why.');
-      });
-    });
-  });
 
   // a toy descending-clock auction: ten slices are needed, the price falls until only ten are still on offer
   if (get('auc')) {
@@ -468,14 +435,16 @@ details.lesson.sun>.in{border-top-color:var(--sun)}details.lesson.sky>.in{border
   addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; close(); } });   // phones resize when the address bar moves
 })();
 
-/* on a phone the chart's long legend folds away, so the chart comes first */
+/* the chart comes first: its filters and legend fold away */
 (function () {
   const legend = document.getElementById('legend');
-  if (!legend || !matchMedia('(max-width: 760px)').matches) return;
-  const box = document.createElement('details');
-  box.innerHTML = '<summary>🎛️ Legend and layers (tap to show or hide lines)</summary>';
+  if (!legend) return;
+  const box = document.createElement('details'), row = document.createElement('div');
+  box.id = 'filters'; row.className = 'row';
+  box.innerHTML = '<summary>🎛️ Filters and legend</summary>';
   legend.parentNode.insertBefore(box, legend);
-  box.appendChild(legend);
+  ['term', 'sup', 'seasonL', 'eligL'].forEach(i => row.append(document.getElementById(i)));
+  box.append(row, legend);
 })();
 
 /* say so if the page has stopped being rebuilt */
