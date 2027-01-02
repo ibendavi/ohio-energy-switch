@@ -479,7 +479,7 @@ a.door span.ico svg.art{width:50px;margin:0}
           const d = new FormData(form), fields = JSON.parse(form.dataset.google), body = new URLSearchParams();
           for (const [k, v] of d) if (fields[k] && v) body.set('entry.' + fields[k], String(v).trim().replace(/^[=+\-@]/, c => "'" + c));   // never a spreadsheet formula
           if (!d.get('website')) await fetch(form.action, { method: 'POST', mode: 'no-cors', credentials: 'omit', body });
-          say(true, { join: 'Thank you. You are on the list.', leave: 'Done. We take you off the list before the next email.' }[d.get('a')] || 'Thank you. Your message was sent.');
+          say(true, { join: 'Thank you. You are on the list. The first email comes within a week.', leave: 'Done. We take you off the list before the next email.' }[d.get('a')] || 'Thank you. Your message was sent.');
           form.reset(); if (page) page.value = location.pathname.split('/').pop() || 'index.html';
           button.disabled = false;
           return;
